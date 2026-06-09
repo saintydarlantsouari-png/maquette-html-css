@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albums - SURPLUS CONCERT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="concert.css">
+    <style>
+        .albums-section { padding: 80px 0; background-color: #000; }
+        
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .album-card {
+            position: relative;
+            background: #111;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: all 0.4s ease;
+        }
+
+        .album-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff0055;
+            box-shadow: 0 15px 30px rgba(255, 0, 85, 0.2);
+        }
+
+        .album-cover-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1; /* Carré parfait pour les albums */
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .album-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .album-card:hover .album-img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        /* Overlay avec bouton play au survol */
+        .album-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .album-card:hover .album-overlay { opacity: 1; }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: #ff0055;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover { transform: scale(1.2); background: #fff; color: #ff0055; }
+
+        .album-info h3 { font-family: 'Oswald'; font-size: 1.4rem; color: #fff; margin-bottom: 5px; }
+        .album-info p { color: #ff0055; font-weight: bold; font-size: 0.9rem; margin-bottom: 10px; }
+
+        /* Bouton Retour */
+        .page-footer { text-align: center; padding: 60px 0; }
+        .btn-back {
+            display: inline-block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 25px;
+            border: 1px solid #333;
+            border-radius: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .btn-back:hover { color: #ff0055; border-color: #ff0055; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">SURPLUS CONCERT</div>
+            <ul style="display: flex; list-style: none;">
+                <li><a href="index.html" style="color: white; text-decoration: none; margin-left: 20px;">Accueil</a></li>
+                <li><a href="evenements.html" style="color: white; text-decoration: none; margin-left: 20px;">Événements</a></li>
+                <li><a href="albums.html" style="color: #ff0055; text-decoration: none; margin-left: 20px;">Albums</a></li>
+                <li><a href="galerie.html" style="color: white; text-decoration: none; margin-left: 20px;">Galerie</a></li>
+                <li><a href="blog.html" style="color: white; text-decoration: none; margin-left: 20px;">Blog</a></li>
+                <li><a href="contact.html" style="color: white; text-decoration: none; margin-left: 20px;">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="albums-section container">
+        <div style="text-align: center;">
+            <h1 style="font-family: 'Oswald'; font-size: 3.5rem;">DISCOGRAPHIE</h1>
+            <div style="width: 70px; height: 4px; background: #ff0055; margin: 10px auto;"></div>
+        </div>
+
+        <div class="albums-grid">
+            <div class="album-card">
+                <div class="album-cover-wrapper">
+                    <img src="pin_800163058841142958_Fotos de Show - Baixe fotos grátis de alta qualidade _ Freepik.jpg" class="album-img" alt="Album 1">
+                    <div class="album-overlay">
+                        <a href="#" class="play-btn"><i class="fas fa-play"></i></a>
+                    </div>
+                </div>
+                <div class="album-info">
+                    <h3>Bass Vibration</h3>
+                    <p>2023 • Electronic</p>
+                </div>
+            </div>
+
+            <div class="album-card">
+                <div class="album-cover-wrapper">
+                    <img src="pin_25473554137217322.jpg" class="album-img" alt="Album 2">
+                    <div class="album-overlay">
+                        <a href="#" class="play-btn"><i class="fas fa-play"></i></a>
+                    </div>
+                </div>
+                <div class="album-info">
+                    <h3>Neon Nights</h3>
+                    <p>2024 • Live Mix</p>
+                </div>
+            </div>
+
+            <div class="album-card">
+                <div class="album-cover-wrapper">
+                    <img src="pin_633389135140733275_Copy of Black Maximalist Sunday Music Party Instagram.png" alt="Album 3">
+                    <div class="album-overlay">
+                        <a href="#" class="play-btn"><i class="fas fa-play"></i></a>
+                    </div>
+                </div>
+                <div class="album-info">
+                    <h3>Midnight Concert</h3>
+                    <p>2025 • Full Band</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <a href="accueil.html" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+        </a>
+    </footer>
+
+</body>
+</html>

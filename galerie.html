@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie - SURPLUS CONCERT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* STYLE COMMUN */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #000; color: white; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* TOP BAR */
+        .top-bar { background-color: #0a0a0a; padding: 10px 0; font-size: 0.85rem; color: #999; border-bottom: 1px solid #222; }
+        .top-bar .flex { display: flex; justify-content: space-between; align-items: center; }
+        .contact-info i { color: #ff0055; margin-right: 5px; }
+        .contact-info span { margin-right: 20px; }
+        .social-icons a { color: #999; margin-left: 15px; transition: 0.3s; text-decoration: none; }
+        .social-icons a:hover { color: #ff0055; transform: scale(1.2); }
+
+        /* HEADER */
+        header { background-color: #000; padding: 20px 0; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #111; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; transition: 0.3s; }
+        nav ul li a:hover { color: #ff0055; }
+
+        /* EN-TÊTE DE PAGE */
+        .page-header { padding: 60px 0; text-align: center; background: #111; }
+        .divider { width: 60px; height: 3px; background-color: #ff0055; margin: 20px auto; }
+
+        /* STYLE DE LA GALERIE D'IMAGES */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Crée des colonnes automatiques */
+            gap: 20px; /* Espace entre les images */
+            padding: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Pour que l'image remplisse le cadre sans se déformer */
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1); /* Zoom au survol */
+        }
+
+        /* Effet de calque au survol */
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 0, 85, 0.3); /* Teinte rose transparente */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 2rem;
+            color: white;
+        }
+        .btn-back {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 25px;
+    border: 1px solid #333;
+    border-radius: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: 0.3s;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.btn-back:hover {
+    color: #ff0055;
+    border-color: #ff0055;
+    background: rgba(255, 0, 85, 0.05);
+}
+
+.btn-back i {
+    margin-right: 8px;
+}
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container flex">
+            <div class="contact-info">
+                <span><i class="fas fa-envelope"></i> saintydarlan@gmail.com</span>
+                <span><i class="fas fa-phone"></i> +242 069415749 / 069941293</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="container">
+            <div class="logo">SURPLUS CONCERT</div>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="evenements.html">Événements</a></li>
+                <li><a href="albums.html">Albums</a></li>
+                <li><a href="galerie.html">Galerie</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>NOTRE GALERIE</h1>
+        <div class="divider"></div>
+        <p>Revivez les moments forts de Surplus Concert en images.</p>
+    </section>
+
+    <!-- SECTION DES IMAGES -->
+    <div class="container">
+        <div class="gallery-grid">
+            
+            <!-- Image 1 -->
+            <div class="gallery-item">
+                <img src="pin_1759287339903175_Thaitanium Unbreakable Concert _ Siam2nite.jpg" alt="Concert 1">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+            <!-- Image 2 -->
+            <div class="gallery-item">
+                <img src="pin_9148005520816423.jpg" alt="Concert 2">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+            <!-- Image 3 -->
+            <div class="gallery-item">
+                <img src="pin_12525705209506840.jpg" alt="Concert 3">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+            <!-- Image 4 -->
+            <div class="gallery-item">
+                <img src="pin_25473554137217322.jpg" alt="Concert 4">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+            <!-- Image 5 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1000" alt="Concert 5">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+            <!-- Image 6 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1000" alt="Concert 6">
+                <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+        </div>
+    </div>
+    <footer style="text-align: center; padding: 20px 0 60px 0; margin-top: -20px;">
+    <a href="accueil.html" class="btn-back">
+        <i class="fas fa-arrow-left"></i> RETOUR À L'ACCUEIL
+    </a>
+    </footer>
+</body>
+</html>
